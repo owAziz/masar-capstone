@@ -1,0 +1,45 @@
+# My Masar Mini-Lakehouse project
+
+## Course credit
+
+Developed as part of **Modern Data Engineering for AI Systems (SDA-DSC-214)**, using course materials by **Meaad Al-Marri**. [SDAIA Academy](https://github.com/SDAIAAcademy). #SDAIAAcademy
+
+Based on [the course repository](https://github.com/almiyead-rgb/masar-ai-data-engineering-ksu) and [the original Masar materials](https://github.com/almiyead-rgb/masar-modern-data-engineering).
+
+## Business problem
+
+The company receives trip files, driver records and location events. The same trip file can arrive twice. If every receipt is counted as a new trip, the city totals are inflated. Later days also have to handle late trips and fare corrections. The project has to keep the arrivals and still produce one defensible trip count.
+
+## Architecture
+
+All labs are in one notebook, `student/masar_labs.ipynb`. Day 1 lands the raw files in Delta Bronze and records where each delivery came from. Spark does the work in the notebook session. The Delta tables live in the local workspace `outputs/day01_bronze_qb1fiuqe`. The recovery copy is `outputs/day01_handoff.zip`, which has to be kept outside the runtime because a Colab disk does not survive a reset. Silver, Delta corrections, Kafka, quality checks and Gold are later sections of this same notebook. They are not run yet.
+
+## How to run
+
+Open `student/masar_labs.ipynb` from the course repository and run it from the top. Day 1 does not restore an earlier handoff. The environment target is Python 3.12 and Java 17, with the pinned PySpark and Delta versions checked by the setup cell.
+
+## My observed results
+
+| Stage | My observed result | Evidence path |
+|---|---|---|
+| Bronze | 144 trip receipts, 72 unique trips, 6 drivers, 216 GPS events | `outputs/day01_bronze_qb1fiuqe/reports/bronze.json` |
+| Silver and dbt | Not run yet |  |
+| Delta correction | Not run yet |  |
+| Streaming and quality | Not run yet |  |
+| AI/BI and final release | Not run yet |  |
+
+## Five daily reflections
+
+Day 1: [day01/REFLECTION.md](day01/REFLECTION.md). Days 2–5 are not written yet.
+
+## Governance and limitations
+
+The dataset is the supplied synthetic fixture. I did not add personal GPS traces. Day 1 records source file, checksum, batch id and ingestion time. Access control, ownership and retention for a real feed are not decided yet. The local scan does not show production scale, and no model was trained.
+
+## Final version
+
+Repository URL: complete before submission.
+
+Branch: main, unless another branch is agreed.
+
+Commit SHA: copy the final commit ID.
