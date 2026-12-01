@@ -20,7 +20,7 @@ Yes. The written submission checklist asks for all eight lab-note files and all 
 - `student/day04/LAB05_NOTES.md` and `LAB06_NOTES.md`, plus `REFLECTION.md`
 - `student/day05/LAB07_NOTES.md` and `LAB08_NOTES.md`, plus `REFLECTION.md`
 
-The five reflections are worth one point each. The lab notes are where each lab's run evidence and interpretation go. An unchanged template does not count. Day 1 notes are in this repository. The later notes are required when those labs are done, and they should not be filled in before the labs run.
+The five reflections are worth one point each. The lab notes are where each lab's run evidence and interpretation go. An unchanged template does not count. Day 1 and Day 2 notes are in this repository. The later notes are required when those labs are done, and they should not be filled in before the labs run. Day 2 observed 75 Silver trips, SAR 1,875.60, 150 Bronze receipts, and dbt phase rows 72, 72, 75, 75.
 
 Also required in `student/`:
 
