@@ -12,7 +12,7 @@ The company receives trip files, driver records and location events. The same tr
 
 ## Architecture
 
-All labs are in one notebook, `student/masar_labs.ipynb`. Day 1 lands the raw files in Delta Bronze and records where each delivery came from. Spark does the work in the notebook session. The Delta tables live in the local workspace `outputs/day01_bronze_qb1fiuqe`. The recovery copy is `outputs/day01_handoff.zip`, which has to be kept outside the runtime because a Colab disk does not survive a reset. Day 2 adds typed staging, one Silver row per trip_id, and a separate dbt run with the same rules. Delta corrections, Kafka, quality checks and Gold are later sections of this same notebook.
+All labs are in one notebook, `student/masar_labs.ipynb`. Day 1 lands the raw files in Delta Bronze and records where each delivery came from. Spark does the work in the notebook session. The Delta tables live in the local workspace `outputs/day01_bronze_qb1fiuqe`. The recovery copy is `outputs/day01_handoff.zip`, which has to be kept outside the runtime because a Colab disk does not survive a reset. Day 2 adds typed staging, one Silver row per trip_id, and a separate dbt run with the same rules. Day 3 applies one approved fare correction and keeps the earlier Delta version readable. Kafka, quality checks and Gold are later sections of this same notebook.
 
 ## How to run
 
@@ -24,13 +24,13 @@ Open `student/masar_labs.ipynb` from the course repository and run it from the t
 |---|---|---|
 | Bronze | 144 trip receipts, 72 unique trips, 6 drivers, 216 GPS events | `outputs/day01_bronze_qb1fiuqe/reports/bronze.json` |
 | Silver and dbt | 75 trips, SAR 1875.60, Bronze receipts 150; dbt rows [72, 72, 75, 75] | `outputs/day01_bronze_qb1fiuqe/reports/day02_silver.json` |
-| Delta correction | Not run yet |  |
+| Delta correction | 75 trips, SAR 1880.60; SYN_T0001 fare 23.00 | `outputs/day01_bronze_qb1fiuqe/reports/day03_transactions.json` |
 | Streaming and quality | Not run yet |  |
 | AI/BI and final release | Not run yet |  |
 
 ## Five daily reflections
 
-Day 1: [day01/REFLECTION.md](day01/REFLECTION.md). Day 2: [day02/REFLECTION.md](day02/REFLECTION.md). Days 3–5 are not written yet.
+Day 1: [day01/REFLECTION.md](day01/REFLECTION.md). Day 2: [day02/REFLECTION.md](day02/REFLECTION.md). Day 3: [day03/REFLECTION.md](day03/REFLECTION.md). Days 4–5 are not written yet.
 
 ## Governance and limitations
 
