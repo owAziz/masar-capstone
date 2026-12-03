@@ -1,92 +1,55 @@
 # Masar Mini-Lakehouse
 
-Trip files arrive twice, late trips show up on a later day, and one fare is corrected. The pipeline keeps every delivery and still reports one trip count.
+Abdulaziz Al-Abdulkareem · https://github.com/owAziz
 
-PySpark, Delta Lake, dbt, Kafka, and Great Expectations. All five days are in one notebook.
+## Course credit
 
-**Modern Data Engineering for AI Systems (SDA-DSC-214)**  
-SDAIA Academy · King Saud University  
-Abdulaziz Al-Abdulkareem · https://github.com/owAziz  
-[SDAIA Academy on GitHub](https://github.com/SDAIAAcademy) · #SDAIAAcademy
+Developed as part of **Modern Data Engineering for AI Systems (SDA-DSC-214)**, using course materials by **Meaad Al-Marri**. [SDAIA Academy](https://github.com/SDAIAAcademy). #SDAIAAcademy
 
-Course materials by Meaad Al-Marri.  
-[Course repository](https://github.com/almiyead-rgb/masar-ai-data-engineering-ksu) · [Original Masar materials](https://github.com/almiyead-rgb/masar-modern-data-engineering)
+Based on [the course repository](https://github.com/almiyead-rgb/masar-ai-data-engineering-ksu) and [the original Masar materials](https://github.com/almiyead-rgb/masar-modern-data-engineering).
 
----
+## Business problem
 
-## What it does
+The company receives trip files, driver records and location events. The same trip file can arrive twice. If every receipt is counted as a new trip, the city totals are inflated. Later days also have to handle late trips and fare corrections. The project has to keep the arrivals and still produce one defensible trip count.
 
-- Lands raw files in Delta Bronze and keeps both deliveries of the same trips
-- Builds one Silver row per `trip_id`, including three late trips, and checks the same rules in dbt
-- Applies one approved fare correction without adding the difference a second time
-- Reads GPS events from Kafka and resumes from the same checkpoint
-- Rejects an 82-row candidate, quarantines the 7 bad rows, and approves a clean 75-row table
-- Publishes eight Gold products. The feature table is three cities at the cutoff, and the future labels stay unobserved
+## Architecture
 
-The write-up is [student/PROJECT_README.md](student/PROJECT_README.md). Architecture, cost, and governance are in [student/DECISIONS.md](student/DECISIONS.md), [student/BENCHMARKS.md](student/BENCHMARKS.md), and [student/GOVERNANCE.md](student/GOVERNANCE.md).
+All labs are in one notebook, [masar_labs.ipynb](masar_labs.ipynb). Day 1 lands the raw files in Delta Bronze and records where each delivery came from. Spark does the work in the notebook session. The Delta tables were written in the local workspace `outputs/day01_bronze_qb1fiuqe`. The reports saved from that run are in [results](results/). The recovery copy is `outputs/day01_handoff.zip`, which stays in Drive because a Colab disk does not survive a reset. Day 2 adds typed staging, one Silver row per trip_id, and a separate dbt run with the same rules. Day 3 applies one approved fare correction and keeps the earlier Delta version readable. Day 4 receives GPS events through Kafka and blocks a contaminated trip candidate until a clean one passes. Day 5 publishes eight Gold tables from the approved trips and the 217 events. A failed build does not move the release pointer. The BI total stays 75 trips and SAR 1880.60. The feature table is three city rows at the cutoff, and the future labels stay unobserved.
 
-## Dataset
-
-Fixed synthetic fixture `MASAR_SMALL_V1` for a fictional transport company. No personal GPS traces were added.
+The architecture choice is in [student/DECISIONS.md](student/DECISIONS.md). The scan and cost assumptions are in [student/BENCHMARKS.md](student/BENCHMARKS.md).
 
 ## How to run
 
-The executed notebook is [student/masar_labs.ipynb](student/masar_labs.ipynb). The cells import the course package, so a fresh run needs a checkout of the course repository, Python 3.12, and Java 17.
+The notebook in this repository already has the executed outputs. To run it again, open `masar_labs.ipynb` from a checkout of the course repository, because the cells import the course package. Day 1 does not restore an earlier handoff. The environment target is Python 3.12 and Java 17, with the pinned PySpark and Delta versions checked by the setup cell.
 
-```
-jupyter notebook student/masar_labs.ipynb
-```
+## Observed results
 
-Run the cells top to bottom. Day 1 does not restore an earlier handoff. The full runtime archive stays in Drive. This repository keeps the notebook outputs and the small reports under `student/results/day05/`.
+| Stage | Observed result | Evidence |
+|---|---|---|
+| Bronze | 144 trip receipts, 72 unique trips, 6 drivers, 216 GPS events | [results/bronze.json](results/bronze.json) |
+| Silver and dbt | 75 trips, SAR 1875.60, Bronze receipts 150; dbt rows [72, 72, 75, 75] | [results/day02_silver.json](results/day02_silver.json), [results/dbt_attempt.json](results/dbt_attempt.json) |
+| Delta correction | 75 trips, SAR 1880.60; SYN_T0001 fare 23.00 | [results/day03_transactions.json](results/day03_transactions.json) |
+| Streaming and quality | 219 deliveries, 217 events; candidate 82 rejected, quarantine 7, approved 75 | [results/day04_stream_latest.json](results/day04_stream_latest.json), [results/day04_quality_latest.json](results/day04_quality_latest.json) |
+| AI/BI and final release | 8 products; 75 trips, SAR 1880.60, 217 events; 3 feature rows, 3 unobserved labels | [results/day05_serving_latest.json](results/day05_serving_latest.json) |
 
-## Results
+The eight CSV exports are in [results/serving](results/serving/).
 
-| Stage | Observed result |
-|---|---|
-| Bronze | 144 trip receipts, 72 trips, 6 drivers, 216 GPS events |
-| Silver and dbt | 75 trips, SAR 1,875.60; dbt phase rows 72, 72, 75, 75 |
-| Delta correction | `SYN_T0001` fare SAR 23.00; 75 trips; SAR 1,880.60 |
-| Kafka | 219 deliveries, 217 distinct events |
-| Quality | 82-row candidate rejected, 7 quarantined, 75 approved |
-| Gold, BI, and features | 8 products; 75 trips; SAR 1,880.60; 217 events; 3 feature rows; 3 unobserved labels |
+## Daily reflections
 
-City totals: Dammam 25 trips / SAR 670.40, Jeddah 25 / SAR 625.20, Riyadh 25 / SAR 585.00.
+- Day 1: [student/day01/REFLECTION.md](student/day01/REFLECTION.md)
+- Day 2: [student/day02/REFLECTION.md](student/day02/REFLECTION.md)
+- Day 3: [student/day03/REFLECTION.md](student/day03/REFLECTION.md)
+- Day 4: [student/day04/REFLECTION.md](student/day04/REFLECTION.md)
+- Day 5: [student/day05/REFLECTION.md](student/day05/REFLECTION.md)
 
-Reports:
+Lab notes for Labs 01–08 are in those same day folders.
 
-- `student/results/day05/day01_bronze_qb1fiuqe/reports/bronze.json`
-- `student/results/day05/day01_bronze_qb1fiuqe/reports/day02_silver.json`
-- `student/results/day05/dbt_validation_w1wqrgbe/reports/dbt_attempt.json`
-- `student/results/day05/day01_bronze_qb1fiuqe/reports/day03_transactions.json`
-- `student/results/day05/day01_bronze_qb1fiuqe/reports/day04_stream_latest.json`
-- `student/results/day05/day01_bronze_qb1fiuqe/reports/day04_quality_latest.json`
-- `student/results/day05/day01_bronze_qb1fiuqe/reports/day05_serving_latest.json`
+## Governance and limitations
 
-Final CSV exports are in `student/results/day05/day01_bronze_qb1fiuqe/reports/serving/f7280e60018b41bba200093550bf86dc/`.
+The dataset is the supplied synthetic fixture. I did not add personal GPS traces. Day 1 records source file, checksum, batch id and ingestion time. Ownership, lineage, access and retention for this synthetic project are in [student/GOVERNANCE.md](student/GOVERNANCE.md). The local scan does not show production scale, and no model was trained. The release pointer is a local file, not a multi-table transaction.
 
-## Pipeline
+## Repository
 
-1. Bronze ingest of trips, drivers, and GPS events, then a second trip delivery
-2. Typed staging, one Silver row per `trip_id`, and a separate dbt run
-3. Revision-aware fare correction, a rejected write, and a sandbox recovery
-4. Kafka producer and consumer, checkpoint restart, then a Great Expectations gate
-5. Gold release, a failed candidate that does not move the pointer, then BI and feature exports
+https://github.com/owAziz/masar-capstone
 
-Daily notes are in `student/day01/` through `student/day05/`.
-
-## How this is graded
-
-100 points. Attendance on all five days plus at least 70 points is the completion rule in the course materials.
-
-1. **Business problem, architecture and cost (10)** — problem, Lakehouse versus warehouse, cost assumptions, diagram.
-2. **Bronze, ELT, Silver and dbt (20)** — raw evidence, types, duplicates and late arrivals, dbt models and tests.
-3. **Delta reliability and corrections (15)** — transactions, a rejected write, revision replay, history and recovery.
-4. **Event ingestion (10)** — Kafka producer and consumer, checkpoint restart, delivery versus event identity.
-5. **Quality, observability and governance (15)** — Great Expectations, quarantine and revalidation, monitoring, ownership.
-6. **Gold, AI and BI consumers (15)** — eight product contracts, reconciled BI totals, time-aware features, unobserved labels.
-7. **Integration, reproducibility and documentation (10)** — run order, restore, failed-candidate recovery, this README.
-8. **Five daily evidence-based answers (5)** — one point per day, in `student/dayNN/REFLECTION.md`.
-
-## Course
-
-Notebooks and slides: [masar-ai-data-engineering-ksu](https://github.com/almiyead-rgb/masar-ai-data-engineering-ksu)
+Branch: main. The commit SHA for the private submission is the latest commit on that branch.

@@ -6,7 +6,7 @@ Lab 05, Day 4. Dataset MASAR_SMALL_V1. Workspace `outputs/day01_bronze_qb1fiuqe`
 
 ## What ran
 
-`student/masar_labs.ipynb`, Day 4 section: `start_kafka` and `run_stream_lab`. One new topic, four phases, one checkpoint.
+`masar_labs.ipynb`, Day 4 section: `start_kafka` and `run_stream_lab`. One new topic, four phases, one checkpoint.
 
 ## Evidence and interpretation
 

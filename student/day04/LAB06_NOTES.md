@@ -6,7 +6,7 @@ Lab 06, Day 4. Same workspace `outputs/day01_bronze_qb1fiuqe`. The quality candi
 
 ## What ran
 
-`student/masar_labs.ipynb`: `run_quality_lab` after the stream. Great Expectations validated the trusted rows, the mixed candidate, and the rechecked candidate.
+`masar_labs.ipynb`: `run_quality_lab` after the stream. Great Expectations validated the trusted rows, the mixed candidate, and the rechecked candidate.
 
 ## Evidence and interpretation
 

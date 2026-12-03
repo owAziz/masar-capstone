@@ -6,7 +6,7 @@ Lab 01, Day 1. Dataset MASAR_SMALL_V1. Workspace `outputs/day01_bronze_qb1fiuqe`
 
 ## What ran
 
-`student/masar_labs.ipynb`, Lab 01 cells: source inspection, business-key comparison, Bronze ingest of trips, drivers and GPS events as batch `base_001`, then a second trip delivery as batch `replay_002`, then `verify_bronze`.
+`masar_labs.ipynb`, Lab 01 cells: source inspection, business-key comparison, Bronze ingest of trips, drivers and GPS events as batch `base_001`, then a second trip delivery as batch `replay_002`, then `verify_bronze`.
 
 ## Evidence and interpretation
 

@@ -6,7 +6,7 @@ Lab 02, Day 1. Same workspace as Lab 01: `outputs/day01_bronze_qb1fiuqe`. The sc
 
 ## What ran
 
-`student/masar_labs.ipynb`, Lab 02 cell: `cost_report()` and `benchmark(..., repetitions=4)`.
+`masar_labs.ipynb`, Lab 02 cell: `cost_report()` and `benchmark(..., repetitions=4)`.
 
 ## Evidence and interpretation
 

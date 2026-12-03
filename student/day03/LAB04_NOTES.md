@@ -6,7 +6,7 @@ Lab 04, Day 3, parts 04a and 04b. Dataset MASAR_SMALL_V1. Workspace `outputs/day
 
 ## What ran
 
-`student/masar_labs.ipynb`, Day 3 section: `run_transactions_lab` and `run_maintenance_lab`. Maintenance used new copies under `sandbox/day03/`. The continuing Silver table was not deleted or schema-changed.
+`masar_labs.ipynb`, Day 3 section: `run_transactions_lab` and `run_maintenance_lab`. Maintenance used new copies under `sandbox/day03/`. The continuing Silver table was not deleted or schema-changed.
 
 ## Evidence and interpretation
 
