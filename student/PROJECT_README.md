@@ -12,11 +12,11 @@ The company receives trip files, driver records and location events. The same tr
 
 ## Architecture
 
-All labs are in one notebook, `student/masar_labs.ipynb`. Day 1 lands the raw files in Delta Bronze and records where each delivery came from. Spark does the work in the notebook session. The Delta tables live in the local workspace `outputs/day01_bronze_qb1fiuqe`. The recovery copy is `outputs/day01_handoff.zip`, which has to be kept outside the runtime because a Colab disk does not survive a reset. Day 2 adds typed staging, one Silver row per trip_id, and a separate dbt run with the same rules. Day 3 applies one approved fare correction and keeps the earlier Delta version readable. Day 4 receives GPS events through Kafka and blocks a contaminated trip candidate until a clean one passes. Gold is a later section of this same notebook.
+All labs are in one notebook, `student/masar_labs.ipynb`. Day 1 lands the raw files in Delta Bronze and records where each delivery came from. Spark does the work in the notebook session. The Delta tables live in the local workspace `outputs/day01_bronze_qb1fiuqe`. The recovery copy is `outputs/day01_handoff.zip`, which has to be kept outside the runtime because a Colab disk does not survive a reset. Day 2 adds typed staging, one Silver row per trip_id, and a separate dbt run with the same rules. Day 3 applies one approved fare correction and keeps the earlier Delta version readable. Day 4 receives GPS events through Kafka and blocks a contaminated trip candidate until a clean one passes. Day 5 publishes eight Gold tables from the approved trips and the 217 events. A failed build does not move the release pointer. The BI total stays 75 trips and SAR 1880.60. The feature table is three city rows at the cutoff, and the future labels stay unobserved.
 
 ## How to run
 
-Open `student/masar_labs.ipynb` from the course repository and run it from the top. Day 1 does not restore an earlier handoff. The environment target is Python 3.12 and Java 17, with the pinned PySpark and Delta versions checked by the setup cell.
+The notebook in this repository already has the executed outputs. To run it again, open `student/masar_labs.ipynb` from the course repository, because the cells import the course package. Day 1 does not restore an earlier handoff. The environment target is Python 3.12 and Java 17, with the pinned PySpark and Delta versions checked by the setup cell.
 
 ## My observed results
 
@@ -26,20 +26,20 @@ Open `student/masar_labs.ipynb` from the course repository and run it from the t
 | Silver and dbt | 75 trips, SAR 1875.60, Bronze receipts 150; dbt rows [72, 72, 75, 75] | `outputs/day01_bronze_qb1fiuqe/reports/day02_silver.json` |
 | Delta correction | 75 trips, SAR 1880.60; SYN_T0001 fare 23.00 | `outputs/day01_bronze_qb1fiuqe/reports/day03_transactions.json` |
 | Streaming and quality | 219 deliveries, 217 events; candidate 82 rejected, quarantine 7, approved 75 | `outputs/day01_bronze_qb1fiuqe/reports/day04_quality_latest.json` |
-| AI/BI and final release | Not run yet |  |
+| AI/BI and final release | 8 products; 75 trips, SAR 1880.60, 217 events; 3 feature rows, 3 unobserved labels | `outputs/day01_bronze_qb1fiuqe/reports/day05_serving_latest.json` |
 
 ## Five daily reflections
 
-Day 1: [day01/REFLECTION.md](day01/REFLECTION.md). Day 2: [day02/REFLECTION.md](day02/REFLECTION.md). Day 3: [day03/REFLECTION.md](day03/REFLECTION.md). Day 4: [day04/REFLECTION.md](day04/REFLECTION.md). Day 5 is not written yet.
+Day 1: [day01/REFLECTION.md](day01/REFLECTION.md). Day 2: [day02/REFLECTION.md](day02/REFLECTION.md). Day 3: [day03/REFLECTION.md](day03/REFLECTION.md). Day 4: [day04/REFLECTION.md](day04/REFLECTION.md). Day 5: [day05/REFLECTION.md](day05/REFLECTION.md).
 
 ## Governance and limitations
 
-The dataset is the supplied synthetic fixture. I did not add personal GPS traces. Day 1 records source file, checksum, batch id and ingestion time. Access control, ownership and retention for a real feed are not decided yet. The local scan does not show production scale, and no model was trained.
+The dataset is the supplied synthetic fixture. I did not add personal GPS traces. Day 1 records source file, checksum, batch id and ingestion time. Ownership, lineage, access and retention for this synthetic project are in [GOVERNANCE.md](GOVERNANCE.md). The local scan does not show production scale, and no model was trained. The release pointer is a local file, not a multi-table transaction.
 
 ## Final version
 
-Repository URL: complete before submission.
+Repository URL: https://github.com/owAziz/masar-capstone
 
-Branch: main, unless another branch is agreed.
+Branch: main
 
-Commit SHA: copy the final commit ID.
+Commit SHA: the labs are in the commit this file was added with. The following commit only records that id, so this line is not naming itself.
