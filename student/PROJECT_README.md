@@ -1,5 +1,7 @@
 # My Masar Mini-Lakehouse project
 
+Abdulaziz Al-Abdulkareem · https://github.com/owAziz
+
 ## Course credit
 
 Developed as part of **Modern Data Engineering for AI Systems (SDA-DSC-214)**, using course materials by **Meaad Al-Marri**. [SDAIA Academy](https://github.com/SDAIAAcademy). #SDAIAAcademy
@@ -12,7 +14,7 @@ The company receives trip files, driver records and location events. The same tr
 
 ## Architecture
 
-All labs are in one notebook, `student/masar_labs.ipynb`. Day 1 lands the raw files in Delta Bronze and records where each delivery came from. Spark does the work in the notebook session. The Delta tables live in the local workspace `outputs/day01_bronze_qb1fiuqe`. The recovery copy is `outputs/day01_handoff.zip`, which has to be kept outside the runtime because a Colab disk does not survive a reset. Day 2 adds typed staging, one Silver row per trip_id, and a separate dbt run with the same rules. Day 3 applies one approved fare correction and keeps the earlier Delta version readable. Day 4 receives GPS events through Kafka and blocks a contaminated trip candidate until a clean one passes. Day 5 publishes eight Gold tables from the approved trips and the 217 events. A failed build does not move the release pointer. The BI total stays 75 trips and SAR 1880.60. The feature table is three city rows at the cutoff, and the future labels stay unobserved.
+All labs are in one notebook, `student/masar_labs.ipynb`. Day 1 lands the raw files in Delta Bronze and records where each delivery came from. Spark does the work in the notebook session. The Delta tables were written in the local workspace `outputs/day01_bronze_qb1fiuqe`. The saved reports from that run are under `student/results/day05/`. The recovery copy is `outputs/day01_handoff.zip`, which stays in Drive because a Colab disk does not survive a reset. Day 2 adds typed staging, one Silver row per trip_id, and a separate dbt run with the same rules. Day 3 applies one approved fare correction and keeps the earlier Delta version readable. Day 4 receives GPS events through Kafka and blocks a contaminated trip candidate until a clean one passes. Day 5 publishes eight Gold tables from the approved trips and the 217 events. A failed build does not move the release pointer. The BI total stays 75 trips and SAR 1880.60. The feature table is three city rows at the cutoff, and the future labels stay unobserved.
 
 ## How to run
 
@@ -22,11 +24,11 @@ The notebook in this repository already has the executed outputs. To run it agai
 
 | Stage | My observed result | Evidence path |
 |---|---|---|
-| Bronze | 144 trip receipts, 72 unique trips, 6 drivers, 216 GPS events | `outputs/day01_bronze_qb1fiuqe/reports/bronze.json` |
-| Silver and dbt | 75 trips, SAR 1875.60, Bronze receipts 150; dbt rows [72, 72, 75, 75] | `outputs/day01_bronze_qb1fiuqe/reports/day02_silver.json` |
-| Delta correction | 75 trips, SAR 1880.60; SYN_T0001 fare 23.00 | `outputs/day01_bronze_qb1fiuqe/reports/day03_transactions.json` |
-| Streaming and quality | 219 deliveries, 217 events; candidate 82 rejected, quarantine 7, approved 75 | `outputs/day01_bronze_qb1fiuqe/reports/day04_quality_latest.json` |
-| AI/BI and final release | 8 products; 75 trips, SAR 1880.60, 217 events; 3 feature rows, 3 unobserved labels | `outputs/day01_bronze_qb1fiuqe/reports/day05_serving_latest.json` |
+| Bronze | 144 trip receipts, 72 unique trips, 6 drivers, 216 GPS events | `student/results/day05/day01_bronze_qb1fiuqe/reports/bronze.json` |
+| Silver and dbt | 75 trips, SAR 1875.60, Bronze receipts 150; dbt rows [72, 72, 75, 75] | `student/results/day05/day01_bronze_qb1fiuqe/reports/day02_silver.json` |
+| Delta correction | 75 trips, SAR 1880.60; SYN_T0001 fare 23.00 | `student/results/day05/day01_bronze_qb1fiuqe/reports/day03_transactions.json` |
+| Streaming and quality | 219 deliveries, 217 events; candidate 82 rejected, quarantine 7, approved 75 | `student/results/day05/day01_bronze_qb1fiuqe/reports/day04_quality_latest.json` |
+| AI/BI and final release | 8 products; 75 trips, SAR 1880.60, 217 events; 3 feature rows, 3 unobserved labels | `student/results/day05/day01_bronze_qb1fiuqe/reports/day05_serving_latest.json` |
 
 ## Five daily reflections
 
@@ -36,12 +38,8 @@ Day 1: [day01/REFLECTION.md](day01/REFLECTION.md). Day 2: [day02/REFLECTION.md](
 
 The dataset is the supplied synthetic fixture. I did not add personal GPS traces. Day 1 records source file, checksum, batch id and ingestion time. Ownership, lineage, access and retention for this synthetic project are in [GOVERNANCE.md](GOVERNANCE.md). The local scan does not show production scale, and no model was trained. The release pointer is a local file, not a multi-table transaction.
 
-## Final version
+## Repository
 
-Repository URL: https://github.com/owAziz/masar-capstone
+https://github.com/owAziz/masar-capstone
 
-Branch: main
-
-Commit SHA: ad03f3cabc799f997205c858a05075cd357710db
-
-That commit holds the labs. This line was recorded after it.
+Branch: main. The commit SHA for the private submission is the latest commit on that branch.

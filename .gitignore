@@ -1,9 +1,13 @@
 .venv/
 __pycache__/
+*.pyc
 .ipynb_checkpoints/
 outputs/
-student/results/**/uncommitted/validations/
+student/results/**/uncommitted/
+student/results/**/data_docs/
 *.zip
 .env
 .env.*
+.cursor/
 .DS_Store
+Thumbs.db

@@ -6,7 +6,7 @@ Lab 03, Day 2, parts 03a and 03b, plus the dbt run in the same notebook. Dataset
 
 ## What ran
 
-`student/masar_labs.ipynb`, Day 2 section: `run_staging_lab`, `run_incremental_lab`, and `run_dbt_lab`. dbt used an isolated copy of the Day 1 Bronze snapshots. Its report is `outputs/dbt_validation_w1wqrgbe/reports/dbt_attempt.json`.
+`student/masar_labs.ipynb`, Day 2 section: `run_staging_lab`, `run_incremental_lab`, and `run_dbt_lab`. dbt used an isolated copy of the Day 1 Bronze snapshots. Its report is `student/results/day05/dbt_validation_w1wqrgbe/reports/dbt_attempt.json`.
 
 ## Evidence and interpretation
 

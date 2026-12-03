@@ -14,4 +14,4 @@ Day 5 points `reports/day05_gold_latest.json` at one complete release, `b6a7d060
 
 ## Quality and retention
 
-Quarantine evidence is `outputs/day01_bronze_qb1fiuqe/mini_lakehouse/quarantine/day04/2cd469f2af374a76a72723bdcc4f824f`. The failed candidate was not promoted. VACUUM in Day 3 was a dry run and deleted 0 files, with a 168-hour retention setting on that copy. The handoff archive is the recovery copy for the next session. This note is a project decision, not a legal or compliance certificate.
+Quarantine evidence is `student/results/day05/day01_bronze_qb1fiuqe/reports/day04_quality/2cd469f2af374a76a72723bdcc4f824f/quality.json`. The failed candidate was not promoted. VACUUM in Day 3 was a dry run and deleted 0 files, with a 168-hour retention setting on that copy. The handoff archive is the recovery copy for the next session. This note is a project decision, not a legal or compliance certificate.
