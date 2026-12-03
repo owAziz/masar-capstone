@@ -42,4 +42,6 @@ Repository URL: https://github.com/owAziz/masar-capstone
 
 Branch: main
 
-Commit SHA: the labs are in the commit this file was added with. The following commit only records that id, so this line is not naming itself.
+Commit SHA: ad03f3cabc799f997205c858a05075cd357710db
+
+That commit holds the labs. This line was recorded after it.
