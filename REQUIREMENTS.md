@@ -20,7 +20,7 @@ Yes. The written submission checklist asks for all eight lab-note files and all 
 - `student/day04/LAB05_NOTES.md` and `LAB06_NOTES.md`, plus `REFLECTION.md`
 - `student/day05/LAB07_NOTES.md` and `LAB08_NOTES.md`, plus `REFLECTION.md`
 
-The five reflections are worth one point each. The lab notes are where each lab's run evidence and interpretation go. An unchanged template does not count. Day 1, Day 2, and Day 3 notes are in this repository. The later notes are required when those labs are done, and they should not be filled in before the labs run. Day 2 observed 75 Silver trips, SAR 1,875.60, 150 Bronze receipts, and dbt phase rows 72, 72, 75, 75. Day 3 corrected `SYN_T0001` from SAR 18.00 to SAR 23.00. The trip count stayed 75 and the fare total became SAR 1,880.60. Replaying the correction did not make the fare SAR 28.00.
+The five reflections are worth one point each. The lab notes are where each lab's run evidence and interpretation go. An unchanged template does not count. Day 1 through Day 4 notes are in this repository. The Day 5 notes are required when those labs are done, and they should not be filled in before the labs run. Day 2 observed 75 Silver trips, SAR 1,875.60, 150 Bronze receipts, and dbt phase rows 72, 72, 75, 75. Day 3 corrected `SYN_T0001` from SAR 18.00 to SAR 23.00. The trip count stayed 75 and the fare total became SAR 1,880.60. Replaying the correction did not make the fare SAR 28.00. Day 4 received 219 deliveries and 217 distinct events. The 82-row candidate failed, 7 rows were quarantined, and a separate 75-row candidate was approved at SAR 1,880.60.
 
 Also required in `student/`:
 
